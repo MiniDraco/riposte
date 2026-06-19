@@ -1,0 +1,64 @@
+{
+  "slug": "demo",
+  "video_id": "DEMO (neutral sample — not a real fact-check)",
+  "stage": "scripted",
+  "transcript": {
+    "segments": [
+      {"start": 0.0, "dur": 4.0, "text": "This is a neutral demo so you can see the interface."},
+      {"start": 4.0, "dur": 4.0, "text": "The real tool fact-checks a video's claims with grounded web search."}
+    ]
+  },
+  "claims": [
+    {"id": 1, "text": "The Eiffel Tower is located in Paris, France.", "kind": "factual", "quote": "the Eiffel Tower is in Paris"},
+    {"id": 2, "text": "The Eiffel Tower was completed in 1889.", "kind": "factual", "quote": "finished in 1889"},
+    {"id": 3, "text": "It is the tallest structure in the world today.", "kind": "factual", "quote": "tallest in the world"},
+    {"id": 4, "text": "It is the most beautiful building ever made.", "kind": "opinion", "quote": "most beautiful building"}
+  ],
+  "tree": {
+    "1": {
+      "claim": "The Eiffel Tower is located in Paris, France.",
+      "verdict": "true", "confidence": 0.99,
+      "explanation": "Multiple authoritative sources confirm the Eiffel Tower stands on the Champ de Mars in Paris, France.",
+      "key_facts": ["Located on the Champ de Mars", "7th arrondissement of Paris"],
+      "sources": [{"title": "Eiffel Tower — Wikipedia", "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"}],
+      "subclaims": [], "children": []
+    },
+    "2": {
+      "claim": "The Eiffel Tower was completed in 1889.",
+      "verdict": "true", "confidence": 0.97,
+      "explanation": "It was completed in March 1889 as the entrance arch to the 1889 World's Fair.",
+      "key_facts": ["Built for the 1889 Exposition Universelle"],
+      "sources": [{"title": "Official Eiffel Tower site — history", "url": "https://www.toureiffel.paris/en/the-monument/history"}],
+      "subclaims": ["Was it built for the 1889 World's Fair?"],
+      "children": [
+        {"claim": "Was it built for the 1889 World's Fair?", "verdict": "true", "confidence": 0.95,
+         "explanation": "Yes — it served as the entrance arch to the Exposition Universelle of 1889.",
+         "key_facts": [], "sources": [], "subclaims": [], "children": []}
+      ]
+    },
+    "3": {
+      "claim": "It is the tallest structure in the world today.",
+      "verdict": "false", "confidence": 0.98,
+      "explanation": "False. At ~330 m it is far shorter than the Burj Khalifa (~828 m) and many other structures.",
+      "key_facts": ["Eiffel Tower ≈ 330 m", "Burj Khalifa ≈ 828 m"],
+      "sources": [{"title": "List of tallest structures — Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_tallest_structures"}],
+      "subclaims": [], "children": []
+    }
+  },
+  "retort": {
+    "lines": [
+      {"id": 1, "claim": "The Eiffel Tower is located in Paris, France.", "kind": "factual",
+       "stance": "agree", "why": "Correct — it stands on the Champ de Mars in Paris.", "verdict": "true",
+       "confidence": 0.99, "sources": [{"title": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"}]},
+      {"id": 3, "claim": "It is the tallest structure in the world today.", "kind": "factual",
+       "stance": "disagree", "why": "Flatly wrong: at ~330 m it isn't close — the Burj Khalifa is ~828 m.",
+       "verdict": "false", "confidence": 0.98,
+       "sources": [{"title": "Tallest structures", "url": "https://en.wikipedia.org/wiki/List_of_tallest_structures"}]},
+      {"id": 4, "claim": "It is the most beautiful building ever made.", "kind": "opinion",
+       "stance": "rebut", "why": "A value judgment, not a fact — fine as opinion, but nothing to verify.",
+       "verdict": "n/a", "confidence": 0.0, "sources": []}
+    ],
+    "summary": {"agree": 1, "disagree": 1, "rebut": 1}
+  },
+  "script": "# Response Script — DEMO\n\n## COLD OPEN\nThey told you it's the tallest structure on Earth. It isn't — not by a mile.\n\n## BODY\n\n**[DISAGREE]** \"It is the tallest structure in the world today.\"\nVO: Flatly wrong. The Eiffel Tower is about 330 meters; the Burj Khalifa is about 828.\n[ON SCREEN: List of tallest structures — Wikipedia]\n\n**[AGREE]** \"The Eiffel Tower is located in Paris, France.\"\nVO: True, and uncontroversial — it's on the Champ de Mars.\n\n## OUTRO\nBottom line: 1 agree, 1 disagree, 1 opinion. One real error worth correcting.\n"
+}
